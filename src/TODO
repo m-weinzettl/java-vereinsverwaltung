@@ -1,0 +1,10 @@
+TODO
+classes
+
+Mitglied:
+    Attribute: mitgliedsID, name, vorname, geburtsdatum,
+Verein / Vorstand:
+    Attribute: vereinsname,
+        mitgliederListe (als Sammlung)Methoden: mitgliedAufnehmen(), mitgliedEntfernen(), beitraegeEinziehen()
+Abteilung:
+    Attribute: abteilungsName, abteilungsLeiterMethoden: personAendern()
