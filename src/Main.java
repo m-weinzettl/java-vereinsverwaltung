@@ -1,11 +1,17 @@
 import Model.Member;
 import Model.Section;
 import Model.Verein;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 import java.time.LocalDate;
 
 class Main {
     public static void main(String[] args) {
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("vereinPU");
+        EntityManager em = emf.createEntityManager();
+
         Verein myVerein = new Verein("Testhaus");
         Section ball = new Section("Ball");
         Section waffe = new Section("Waffe");
@@ -20,21 +26,29 @@ class Main {
                 LocalDate.of(2007, 4, 12), waffe);
 
         Member m_4 = new Member(126, "Me", "Touch",
-                LocalDate.of(1992,5,17), waffe);
+                LocalDate.of(1992, 5, 17), waffe);
 
-        System.out.println("Verein: " + myVerein.vereinName());
-        System.out.println("--- Mitglieder aufnehmen ---");
         myVerein.memberAdd(m_1);
         myVerein.memberAdd(m_2);
         myVerein.memberAdd(m_3);
         myVerein.memberAdd(m_4);
 
-        System.out.println(myVerein.memberListe());
+        em.getTransaction().begin();
 
-        myVerein.memberRemove(124);
+        em.persist(ball);
+        em.persist(waffe);
 
-        System.out.println("-------- Starte Beitragseinzug --------");
-        myVerein.contribution();
+        em.persist(myVerein);
 
+        em.getTransaction().commit();
+
+        System.out.println("--- Daten erfolgreich in der DB gespeichert! ---");
+
+        Verein dbVerein = em.find(Verein.class, "Testhaus");
+        System.out.println("Verein aus DB: " + dbVerein.getVereinName());
+        System.out.println("Mitglieder in DB: " + dbVerein.getMemberListe().size());
+
+        em.close();
+        emf.close();
     }
 }
